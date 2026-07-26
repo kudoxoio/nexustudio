@@ -1,0 +1,105 @@
+
+---
+import '../styles/global.css';
+import ScrollWorld from '../components/ScrollWorld.tsx';
+import Metodologia from '../components/Metodologia.tsx';
+import Servicios from '../components/Servicios.tsx';
+import Trabajos from '../components/Trabajos.tsx';
+---
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nexustudio — Creamos marcas que se mueven</title>
+</head>
+<body>
+  <div id="top-progress" class="fixed top-0 left-0 h-[2px] bg-[#FFA114] z-[100] w-full origin-left scale-x-0"></div>
+  <header class="fixed top-0 w-full z-50 bg-[#F2EBDA] border-b border-black/5">
+    <div class="max-w-[1600px] mx-auto px-6 md:px-8 h-16 flex items-center justify-between">
+      <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Nexustudio" class="h-5 w-auto mix-blend-multiply" />
+      <nav class="hidden md:flex gap-8 text-sm text-black/60">
+        <a href="#metodologia" class="hover:text-black">Metodologia</a>
+        <a href="#servicios" class="hover:text-black">Servicios</a>
+        <a href="#trabajos" class="hover:text-black">Trabajos</a>
+        <a href="#contacto" class="hover:text-black">Contacto</a>
+      </nav>
+      <a href="#contacto" class="px-5 py-2 rounded-full bg-black text-[#F2EBDA] text-sm font-medium hover:bg-[#FFA114] hover:text-black transition">Iniciar proyecto</a>
+    </div>
+  </header>
+
+  <ScrollWorld client:load />
+
+  <Metodologia client:visible />
+  <Servicios client:visible />
+  <Trabajos client:load />
+
+  <section id="contacto" class="bg-[#F2EBDA] py-24 px-6 md:px-8">
+    <div class="max-w-[1600px] mx-auto grid md:grid-cols-2 gap-12">
+      <div>
+        <p class="text-[11px] tracking-widest text-black/40">• EMPECEMOS ALGO GRANDE</p>
+        <h2 class="text-5xl md:text-6xl font-bold leading-[0.9] mt-4 text-black">Descubre tu<br/>nueva marca.</h2>
+        <p class="text-black/60 mt-6 max-w-md">Tu marca merece más que solo verse bien. Hagamos que se sienta, que conecte, que se mueva. Cuéntanos tu idea y la convertimos en algo que no se olvida.</p>
+        <p class="mt-10 text-lg underline decoration-[#FFA114] text-black">hola@nexustudio.com</p>
+      </div>
+      <form id="contact-form" class="space-y-6">
+        <div class="grid grid-cols-2 gap-6">
+          <div><label for="contact-name" class="text-[10px] tracking-widest text-black/70">NOMBRE</label><input id="contact-name" name="from_name" required placeholder="Tu nombre" class="w-full bg-transparent border-b border-black/40 py-3 outline-none focus:border-[#FFA114] text-black placeholder:text-black/50" /></div>
+          <div><label for="contact-email" class="text-[10px] tracking-widest text-black/70">EMAIL</label><input id="contact-email" name="from_email" type="email" required placeholder="tu@email.com" class="w-full bg-transparent border-b border-black/40 py-3 outline-none focus:border-[#FFA114] text-black placeholder:text-black/50" /></div>
+        </div>
+        <div><label for="contact-service" class="text-[10px] tracking-widest text-black/70">SERVICIO</label><select id="contact-service" name="service" class="w-full bg-transparent border-b border-black/40 py-3 outline-none focus:border-[#FFA114] text-black"><option>Branding</option><option>Diseño Web</option><option>Logotipo</option><option>Redes Sociales</option></select></div>
+        <div><label for="contact-message" class="text-[10px] tracking-widest text-black/70">MENSAJE</label><textarea id="contact-message" name="message" required placeholder="Cuéntanos tu proyecto..." class="w-full bg-transparent border-b border-black/40 py-3 outline-none min-h-[100px] text-black placeholder:text-black/50"></textarea></div>
+        <button id="contact-submit" type="submit" class="w-full py-4 rounded-full bg-[#FFA114] text-black font-medium hover:bg-black hover:text-white transition disabled:opacity-60 disabled:cursor-not-allowed">Enviar mensaje</button>
+        <p id="contact-status" class="text-sm min-h-[1.25rem]"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-[#050505] px-6 md:px-8 py-16">
+    <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between gap-12">
+      <div><p class="text-white text-2xl font-bold max-w-sm">Estudio creativo de diseño, marca y contenido.</p><a href="#contacto" class="mt-6 inline-block px-6 py-2 rounded-full bg-[#FFA114] text-black text-sm">Iniciemos algo ↗</a></div>
+      <div class="flex gap-16 text-sm text-white/60"><div><p class="text-white/30 text-[11px] tracking-widest mb-4">NAVEGACIÓN</p><div class="space-y-2 flex flex-col"><a href="#metodologia" class="hover:text-white transition">Metodologia</a><a href="#servicios" class="hover:text-white transition">Servicios</a><a href="#trabajos" class="hover:text-white transition">Trabajos</a></div></div><div><p class="text-white/30 text-[11px] tracking-widest mb-4">REDES</p><div class="space-y-2"><p>Instagram</p><p>Behance</p><p>LinkedIn</p></div></div></div>
+    </div>
+  </footer>
+  <div class="h-[2px] w-full bg-[#FFA114]"></div>
+
+  <script>
+    const bar = document.getElementById('top-progress');
+    window.addEventListener('scroll', ()=>{ const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight); if(bar) bar.style.transform = `scaleX(${p})`; }, {passive:true});
+  </script>
+
+  <script>
+    import emailjs from '@emailjs/browser';
+
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const btn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+    const status = document.getElementById('contact-status');
+
+    if (form && btn && status) {
+      emailjs.init({ publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+        status.textContent = '';
+        try {
+          await emailjs.sendForm(
+            import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
+            import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID,
+            form
+          );
+          status.textContent = 'Mensaje enviado. Te contactamos a la brevedad.';
+          status.className = 'text-sm min-h-[1.25rem] text-black';
+          form.reset();
+        } catch {
+          status.textContent = 'No se pudo enviar. Escribinos a hola@nexustudio.com';
+          status.className = 'text-sm min-h-[1.25rem] text-[#ef4444]';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Enviar mensaje';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

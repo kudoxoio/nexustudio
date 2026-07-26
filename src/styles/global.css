@@ -1,0 +1,5 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400;500&display=swap');
+html{scroll-behavior:smooth}
+body{font-family:'Geist',sans-serif; background:#050505; color:#F5F5F0; overflow-x:hidden}
+::-webkit-scrollbar{display:none}
